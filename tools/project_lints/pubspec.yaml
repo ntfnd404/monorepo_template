@@ -1,0 +1,18 @@
+name: project_lints
+description: Shared static analysis rules, code style, and architectural conventions.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+# Add regular dependencies here.
+dependencies:
+  analysis_server_plugin: 0.3.26
+  analyzer: 14.7.0
+
+dev_dependencies:
+  lints: any
+  test: any
