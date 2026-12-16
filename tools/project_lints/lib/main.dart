@@ -1,7 +1,6 @@
 import 'package:analysis_server_plugin/plugin.dart';
 import 'package:analysis_server_plugin/registry.dart';
 import 'package:project_lints/project_lints.dart';
-import 'package:project_lints/src/rules/architecture/no_navigation_in_bloc_rule.dart';
 
 final plugin = ProjectLintsPlugin();
 
@@ -13,5 +12,12 @@ final class ProjectLintsPlugin extends Plugin {
   void register(PluginRegistry registry) {
     registry.registerWarningRule(FeatureContractPurityRule());
     registry.registerWarningRule(NoNavigationInBlocRule());
+    registry.registerWarningRule(ApiContractNamingRule());
+    registry.registerLintRule(NewlineBeforeReturnRule());
+
+    registry.registerFixForRule(
+      NewlineBeforeReturnRule.code,
+      InsertNewlineBeforeReturnFix.new,
+    );
   }
 }
