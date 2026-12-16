@@ -1,0 +1,21 @@
+name: navigation
+description: "Navigation engine."
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=1.17.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any

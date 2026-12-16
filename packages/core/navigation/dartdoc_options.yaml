@@ -1,0 +1,20 @@
+dartdoc:
+  categories:
+    contracts:
+      markdown: doc/categories/contracts.md
+      displayName: Navigation Contracts
+    route-models:
+      markdown: doc/categories/route_models.md
+      displayName: Route Models
+    transitions:
+      markdown: doc/categories/transitions.md
+      displayName: Page Transitions
+    scopes:
+      markdown: doc/categories/scopes.md
+      displayName: Widget Scopes & Utilities
+  categoryOrder:
+    - contracts
+    - route-models
+    - transitions
+    - scopes
+  showUndocumentedCategories: true
