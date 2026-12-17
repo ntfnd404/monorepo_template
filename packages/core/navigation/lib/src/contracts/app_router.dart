@@ -6,7 +6,7 @@ import 'router_driver.dart';
 /// Encapsulates the assembled application router, exposing both the declarative
 /// [RouterConfig] for [WidgetsApp.router] and the imperative [RouterDriver]
 /// for dependency injection into BLoCs and coordinators.
-abstract interface class AppRouterConfig {
+abstract interface class AppRouter {
   /// Configuration passed directly to `WidgetsApp.router` or
   /// `MaterialApp.router`.
   RouterConfig<Object> get config;

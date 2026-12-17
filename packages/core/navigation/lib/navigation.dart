@@ -6,7 +6,7 @@
 /// [RouterDriver] abstraction.
 library;
 
-export 'src/contracts/app_router_config.dart';
+export 'src/contracts/app_router.dart';
 export 'src/contracts/feature_routes_builder.dart';
 export 'src/contracts/router_driver.dart';
 export 'src/models/route_node.dart';

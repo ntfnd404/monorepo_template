@@ -3,7 +3,7 @@ Widget tree integration utilities and platform URL configuration helpers.
 ## Widget Tree Access
 
 * **`RouterDriverScope`**: An `InheritedWidget` placed near the root of the widget tree to expose the active `RouterDriver` without relying on a global service locator.
-* **`RouterDriverBuildContextExtension`**: Provides the `context.router` shorthand getter for imperative navigation inside widget callbacks.
+* **`RouterDriverContextExtension`**: Provides the `context.router` shorthand getter for imperative navigation inside widget callbacks.
 
 ```dart
 ElevatedButton(

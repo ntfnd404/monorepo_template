@@ -70,13 +70,13 @@ final class ItemsRoutesBuilder implements FeatureRoutesBuilder {
 
 ### 2. Configure the application root
 
-During app startup, configure the Web URL strategy (optional) and wrap your app in `RouterDriverScope` using the assembled `AppRouterConfig`:
+During app startup, configure the Web URL strategy (optional) and wrap your app in `RouterDriverScope` using the assembled `AppRouter`:
 
 ```dart
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
-void bootstrap(AppRouterConfig appRouter) {
+void bootstrap(AppRouter appRouter) {
   configureUrlStrategy(UrlStrategyMode.path);
 
   runApp(
@@ -114,10 +114,10 @@ void onLogout(RouterDriver driver) {
 
 The package API is organized into four main modules:
 
-1. **Navigation Contracts**: `RouterDriver`, `FeatureRoutesBuilder`, `AppRouterConfig`
+1. **Navigation Contracts**: `RouterDriver`, `FeatureRoutesBuilder`, `AppRouter`
 2. **Route Models**: `RouteNode`, `FeatureRoute`, `ShellTabRoute`, `ShellBranch`
 3. **Page Transitions**: `RouteTransition`, `PlatformRouteTransition`, `FadeRouteTransition`, `CustomRouteTransition`
-4. **Widget Scopes & URL Strategy**: `RouterDriverScope`, `RouterDriverBuildContextExtension`, `configureUrlStrategy`
+4. **Widget Scopes & URL Strategy**: `RouterDriverScope`, `RouterDriverContextExtension`, `configureUrlStrategy`
 
 To generate and preview the full HTML API documentation locally:
 

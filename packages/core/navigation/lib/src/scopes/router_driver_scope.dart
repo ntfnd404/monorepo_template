@@ -42,7 +42,7 @@ final class RouterDriverScope extends InheritedWidget {
 /// {@category scopes}
 /// Convenience extension for accessing [RouterDriver] directly from a
 /// [BuildContext].
-extension RouterDriverBuildContextExtension on BuildContext {
+extension RouterDriverContextExtension on BuildContext {
   /// Returns the active [RouterDriver] from the nearest [RouterDriverScope].
   RouterDriver get router => RouterDriverScope.of(this);
 }

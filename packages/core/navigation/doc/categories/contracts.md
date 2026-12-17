@@ -4,7 +4,7 @@ Core interfaces that decouple feature modules and application assembly from conc
 
 * **`RouterDriver`**: The primary imperative navigation interface injected into BLoCs, coordinators, or UI layers to push, replace, pop routes, and handle deep links (`openUri`).
 * **`FeatureRoutesBuilder`**: Implemented by each feature module to expose its declarative `FeatureRoute` tree to the application composition root without leaking internal screens or DI containers.
-* **`AppRouterConfig`**: Returned by the concrete router adapter during app initialization, bundling the declarative `RouterConfig` (for `WidgetsApp.router`) and the `RouterDriver` instance together with lifecycle cleanup (`dispose`).
+* **`AppRouter`**: Returned by the concrete router adapter during app initialization, bundling the declarative `RouterConfig` (for `WidgetsApp.router`) and the `RouterDriver` instance together with lifecycle cleanup (`dispose`).
 
 ## Usage Pattern
 
