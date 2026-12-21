@@ -1,16 +1,17 @@
-/// Dependency graph construction and resource lifecycle management.
+/// Explicit dependency graph construction and resource lifecycle management.
 ///
-/// This library provides primitives for explicit dependency composition,
-/// resource ownership, rollback and deterministic disposal.
+/// This library provides primitives for building dependency graphs,
+/// managing resource ownership, rolling back failed construction and
+/// disposing owned resources deterministically.
 ///
-/// It does not provide a service locator or automatic dependency resolution.
+/// Dependency composition is explicit and controlled by the application.
+/// This library does not provide a service locator or automatic dependency
+/// resolution.
 ///
-/// Typical usage:
-/// 1. Construct application dependencies.
-/// 2. Register owned resources.
-/// 3. Seal the dependency graph.
-/// 4. Pass dependencies to the application.
-/// 5. Dispose the graph when the application terminates.
+/// The application builds a dependency graph, registers owned resources
+/// during construction and provides dependencies to the widget tree through
+/// [DependencyScope]. [AppDependencyGraphOwner] manages the graph's lifecycle
+/// and disposes its resources when the owning application lifecycle ends.
 ///
 /// {@category Dependency Injection}
 library;

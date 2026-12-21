@@ -3,6 +3,7 @@ import 'dart:collection' show HashSet;
 
 import 'package:di/src/resources/resource_disposal_exception.dart';
 import 'package:di/src/resources/resource_registrar.dart';
+import 'package:meta/meta.dart' show internal;
 
 enum _ResourceLedgerState {
   accepting,
@@ -11,6 +12,7 @@ enum _ResourceLedgerState {
   disposed,
 }
 
+@internal
 final class ResourceLedger implements ResourceRegistrar {
   /// Shared Zone key used to identify execution within any resource disposer.
   ///
