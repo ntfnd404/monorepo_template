@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Admin App
+Exec=admin_app
+StartupWMClass=com.example.adminapp
+Categories=Utility;

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Admin App Staging
+Exec=admin_app_staging
+StartupWMClass=com.example.adminapp.staging
+Categories=Utility;

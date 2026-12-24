@@ -49,6 +49,15 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
+# Keep portable flavor bundles side-by-side by using distinct executables.
+if(FLUTTER_APP_FLAVOR STREQUAL "dev")
+  set(BINARY_NAME "admin_app_dev")
+elseif(FLUTTER_APP_FLAVOR STREQUAL "staging")
+  set(BINARY_NAME "admin_app_staging")
+elseif(FLUTTER_APP_FLAVOR STREQUAL "prod")
+  set(BINARY_NAME "admin_app")
+endif()
+
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")
 
