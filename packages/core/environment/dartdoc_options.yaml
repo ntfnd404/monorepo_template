@@ -1,0 +1,11 @@
+dartdoc:
+  categories:
+    loading:
+      displayName: Loading configuration
+      markdown: doc/categories/loading.md
+    validation:
+      displayName: Validation and errors
+      markdown: doc/categories/validation.md
+  categoryOrder:
+    - loading
+    - validation

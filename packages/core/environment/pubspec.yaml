@@ -1,0 +1,12 @@
+name: environment
+description: Typed environment loading and validation for Dart applications.
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dev_dependencies:
+  test: any
+  lints: any
