@@ -16,8 +16,8 @@ final class EnvironmentValues {
 
   /// Returns the trimmed, nonempty string for [key].
   String requireString(String key) {
-    final value = _values[key];
-    if (value == null || value.trim().isEmpty) {
+    final value = optionalString(key);
+    if (value == null) {
       throw EnvironmentValidationException([
         EnvironmentValidationIssue(
           key: key,
@@ -26,15 +26,14 @@ final class EnvironmentValues {
       ]);
     }
 
-    return value.trim();
+    return value;
   }
 
   /// Returns the trimmed string for [key], or `null` if missing or blank.
   String? optionalString(String key) {
-    final value = _values[key];
-    if (value == null || value.trim().isEmpty) return null;
+    final value = _values[key]?.trim();
 
-    return value.trim();
+    return value == null || value.isEmpty ? null : value;
   }
 
   /// Parses `true` or `false` for [key], ignoring case.
@@ -63,25 +62,16 @@ final class EnvironmentValues {
   /// Parses [key] as a URI reference, which may be relative.
   ///
   /// Check application-specific scheme and host requirements in the validator.
-  Uri requireUri(String key) {
-    final value = requireString(key);
-    final uri = Uri.tryParse(value);
-    if (uri == null) {
-      throw EnvironmentValidationException([
-        EnvironmentValidationIssue(
-          key: key,
-          message: 'Expected a valid URI.',
-        ),
-      ]);
-    }
-
-    return uri;
-  }
+  Uri requireUri(String key) => _parseUri(key, requireString(key));
 
   /// Parses [key] as [requireUri] does, returning `null` if missing or blank.
   Uri? optionalUri(String key) {
     final value = optionalString(key);
-    if (value == null) return null;
+
+    return value == null ? null : _parseUri(key, value);
+  }
+
+  Uri _parseUri(String key, String value) {
     final uri = Uri.tryParse(value);
     if (uri == null) {
       throw EnvironmentValidationException([
