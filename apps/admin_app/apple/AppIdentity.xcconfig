@@ -1,0 +1,12 @@
+// Both Apple projects use the same installation identities.
+// Runner has its own data container even when launched with prod.env.
+APP_BASE_IDENTIFIER = com.example.adminApp
+APP_IDENTIFIER = $(APP_BASE_IDENTIFIER).local
+APP_IDENTIFIER[config=*-dev] = $(APP_BASE_IDENTIFIER).dev
+APP_IDENTIFIER[config=*-staging] = $(APP_BASE_IDENTIFIER).staging
+APP_IDENTIFIER[config=*-prod] = $(APP_BASE_IDENTIFIER)
+
+APP_DISPLAY_NAME = Admin App Local
+APP_DISPLAY_NAME[config=*-dev] = Admin App Dev
+APP_DISPLAY_NAME[config=*-staging] = Admin App Staging
+APP_DISPLAY_NAME[config=*-prod] = Admin App

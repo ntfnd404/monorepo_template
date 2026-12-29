@@ -7,7 +7,7 @@ project(runner LANGUAGES CXX)
 set(BINARY_NAME "admin_app")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "com.example.adminapp")
+set(APPLICATION_ID "com.example.adminapp.local")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -50,16 +50,16 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
-# Flutter writes FLUTTER_APP_FLAVOR while configuring its managed directory.
-# Select a distinct executable and GTK identity so profile bundles coexist.
+# Flutter separates build directories by flavor and expects a stable BINARY_NAME.
+set(APP_WINDOW_TITLE "Admin App Local")
 if(FLUTTER_APP_FLAVOR STREQUAL "dev")
-  set(BINARY_NAME "admin_app_dev")
+  set(APP_WINDOW_TITLE "Admin App Dev")
   set(APPLICATION_ID "com.example.adminapp.dev")
 elseif(FLUTTER_APP_FLAVOR STREQUAL "staging")
-  set(BINARY_NAME "admin_app_staging")
+  set(APP_WINDOW_TITLE "Admin App Staging")
   set(APPLICATION_ID "com.example.adminapp.staging")
 elseif(FLUTTER_APP_FLAVOR STREQUAL "prod")
-  set(BINARY_NAME "admin_app")
+  set(APP_WINDOW_TITLE "Admin App")
   set(APPLICATION_ID "com.example.adminapp")
 endif()
 
