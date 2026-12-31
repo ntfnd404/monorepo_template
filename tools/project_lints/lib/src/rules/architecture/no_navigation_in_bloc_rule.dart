@@ -20,6 +20,9 @@ final class NoNavigationInBlocRule extends AnalysisRule {
       );
 
   @override
+  bool get canUseParsedResult => true;
+
+  @override
   DiagnosticCode get diagnosticCode => code;
 
   @override
@@ -29,7 +32,11 @@ final class NoNavigationInBlocRule extends AnalysisRule {
   ) {
     final path = context.definingUnit.file.path.replaceAll('\\', '/');
     final isBlocFile =
-        path.endsWith('_bloc.dart') || path.endsWith('_cubit.dart') || path.contains('/application/bloc/');
+        path.endsWith('_bloc.dart') ||
+        path.endsWith('_cubit.dart') ||
+        path.contains(
+          '/application/bloc/',
+        );
 
     if (!isBlocFile) return;
 
@@ -39,9 +46,9 @@ final class NoNavigationInBlocRule extends AnalysisRule {
 }
 
 final class _BlocNavigationImportVisitor extends SimpleAstVisitor<void> {
-  final AnalysisRule rule;
-
   const _BlocNavigationImportVisitor(this.rule);
+
+  final AnalysisRule rule;
 
   @override
   void visitImportDirective(ImportDirective node) {
@@ -56,9 +63,9 @@ final class _BlocNavigationImportVisitor extends SimpleAstVisitor<void> {
 }
 
 final class _BlocNavigatorTypeVisitor extends SimpleAstVisitor<void> {
-  final AnalysisRule rule;
-
   const _BlocNavigatorTypeVisitor(this.rule);
+
+  final AnalysisRule rule;
 
   @override
   void visitNamedType(NamedType node) {

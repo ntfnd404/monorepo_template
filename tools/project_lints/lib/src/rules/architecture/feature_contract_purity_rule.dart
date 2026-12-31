@@ -51,18 +51,31 @@ final class FeatureContractPurityRule extends AnalysisRule {
       );
 
   @override
+  bool get canUseParsedResult => true;
+
+  @override
   DiagnosticCode get diagnosticCode => code;
 
   @override
-  void registerNodeProcessors(RuleVisitorRegistry registry, RuleContext context) {
+  void registerNodeProcessors(
+    RuleVisitorRegistry registry,
+    RuleContext context,
+  ) {
     final path = context.definingUnit.file.path.replaceAll('\\', '/');
     final isDataContract =
-        path.endsWith('_facade.dart') || path.endsWith('_gateway.dart') || path.endsWith('_port.dart');
+        path.endsWith('_facade.dart') ||
+        path.endsWith('_gateway.dart') ||
+        path.endsWith(
+          '_port.dart',
+        );
     final isNavigatorContract = path.endsWith('_navigator.dart');
 
     if (!isDataContract && !isNavigatorContract) return;
 
-    registry.addImportDirective(this, _NoFlutterImportVisitor(this));
+    registry.addImportDirective(
+      this,
+      _NoFlutterImportVisitor(this),
+    );
     registry.addMethodDeclaration(
       this,
       _ContractMethodVisitor(
@@ -75,9 +88,9 @@ final class FeatureContractPurityRule extends AnalysisRule {
 }
 
 final class _NoFlutterImportVisitor extends SimpleAstVisitor<void> {
-  final AnalysisRule rule;
-
   const _NoFlutterImportVisitor(this.rule);
+
+  final AnalysisRule rule;
 
   @override
   void visitImportDirective(ImportDirective node) {
@@ -94,11 +107,9 @@ final class _NoFlutterImportVisitor extends SimpleAstVisitor<void> {
 }
 
 final class _ContractMethodVisitor extends SimpleAstVisitor<void> {
-  final AnalysisRule rule;
-  final bool isDataContract;
-  final bool isNavigatorContract;
-
-  static final _allNavMethodRegex = RegExp(r'^(open|goTo|navigate|push|pop)([A-Z]|$)');
+  static final _allNavMethodRegex = RegExp(
+    r'^(open|goTo|navigate|push|pop)([A-Z]|$)',
+  );
   static final _outboundNavMethodRegex = RegExp(r'^(goTo|navigateTo)([A-Z]|$)');
   static final _infraTypeRegex = RegExp(r'(Dto|Model)(<|$|\?)');
 
@@ -107,6 +118,10 @@ final class _ContractMethodVisitor extends SimpleAstVisitor<void> {
     required this.isDataContract,
     required this.isNavigatorContract,
   });
+
+  final AnalysisRule rule;
+  final bool isDataContract;
+  final bool isNavigatorContract;
 
   @override
   void visitMethodDeclaration(MethodDeclaration node) {
