@@ -4,15 +4,44 @@ import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
+import 'package:project_lints/src/common/return_gap.dart';
 
-class NewlineBeforeReturnRule extends AnalysisRule {
+/// Requires vertical separation before a `return` that follows another
+/// statement in the same block.
+///
+/// A blank line must occur outside comments. A comment attached to the
+/// return can follow the blank line. The first statement is exempt.
+///
+/// ### Example
+///
+/// **Reported**
+///
+/// ```dart
+/// int increment(int value) {
+///   final result = value + 1;
+///   return result;
+/// }
+/// ```
+///
+/// **Preferred**
+///
+/// ```dart
+/// int increment(int value) {
+///   final result = value + 1;
+///
+///   return result;
+/// }
+/// ```
+class NewlineBeforeReturn extends AnalysisRule {
+  /// The diagnostic code reported on a return that needs separation.
   static const LintCode code = LintCode(
     'newline_before_return',
     'Add an empty line before the return statement.',
     correctionMessage: 'Insert a blank line before return.',
   );
 
-  NewlineBeforeReturnRule()
+  /// Creates the rule for spacing before return statements.
+  NewlineBeforeReturn()
     : super(
         name: 'newline_before_return',
         description: 'Enforces a blank line before return statements.',
@@ -45,17 +74,14 @@ class _Visitor extends SimpleAstVisitor<void> {
     final statements = node.statements;
     if (statements.length < 2) return;
 
-    final lineInfo = (context.currentUnit ?? context.definingUnit).unit.lineInfo;
+    final source = (context.currentUnit ?? context.definingUnit).content;
 
-    for (var i = 1; i < statements.length; i++) {
+    for (int i = 1; i < statements.length; i++) {
       final current = statements[i];
       if (current is! ReturnStatement) continue;
 
       final previous = statements[i - 1];
-      final prevEndLine = lineInfo.getLocation(previous.end).lineNumber;
-      final currStartLine = lineInfo.getLocation(current.offset).lineNumber;
-
-      if (currStartLine - prevEndLine < 2) {
+      if (returnGap(previous, current, source) != null) {
         rule.reportAtNode(current);
       }
     }

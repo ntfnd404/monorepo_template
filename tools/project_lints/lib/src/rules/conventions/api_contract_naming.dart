@@ -5,15 +5,38 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 
-/// Enforces standardized naming inside `*_api` packages:
-/// Use `*Gateway` for business contracts and `*ExternalNavigator` for outbound routing contracts.
-final class ApiContractNamingRule extends AnalysisRule {
+/// Checks public abstract contract names in feature API packages.
+///
+/// Classes under `features/<feature>/*_api/lib/src/` must end in
+/// `Gateway` or `ExternalNavigator`. Private and concrete classes are exempt.
+/// Infrastructure packages can use their own contract names.
+///
+/// ### Example
+///
+/// **Reported** in `chat_api/lib/src/chat_facade.dart`
+///
+/// ```dart
+/// abstract interface class ChatFacade {
+///   Future<int> unreadCount();
+/// }
+/// ```
+///
+/// **Preferred** in `chat_api/lib/src/chat_gateway.dart`
+///
+/// ```dart
+/// abstract interface class ChatGateway {
+///   Future<int> unreadCount();
+/// }
+/// ```
+final class ApiContractNaming extends AnalysisRule {
+  /// The diagnostic code for an invalid feature contract name.
   static const code = LintCode(
     'api_contract_naming',
     'Invalid contract name "{0}" in *_api package. Use "*Gateway" for business contracts or "*ExternalNavigator" for navigation.',
   );
 
-  ApiContractNamingRule()
+  /// Creates the rule for naming public feature contracts.
+  ApiContractNaming()
     : super(
         name: code.lowerCaseName,
         description: code.problemMessage,
@@ -27,14 +50,8 @@ final class ApiContractNamingRule extends AnalysisRule {
     RuleVisitorRegistry registry,
     RuleContext context,
   ) {
-    final uri = context.libraryElement?.uri;
-    if (uri == null || !uri.isScheme('package')) return;
-
-    final pkgName = uri.pathSegments.firstOrNull ?? '';
-    if (!pkgName.endsWith('_api')) return;
-
     final path = context.definingUnit.file.path.replaceAll('\\', '/');
-    if (!path.contains('/lib/src/')) return;
+    if (!RegExp(r'/features/[^/]+/[^/]+_api/lib/src/').hasMatch(path)) return;
 
     registry.addClassDeclaration(this, _ApiClassNamingVisitor(this));
   }
@@ -53,7 +70,7 @@ final class _ApiClassNamingVisitor extends SimpleAstVisitor<void> {
     final className = nameToken.lexeme;
     if (Identifier.isPrivateName(className)) return;
 
-    if (className.endsWith('Facade') || className.endsWith('EntryNavigator') || className.endsWith('PublicNavigator')) {
+    if (!className.endsWith('Gateway') && !className.endsWith('ExternalNavigator')) {
       rule.reportAtToken(nameToken, arguments: [className]);
     }
   }

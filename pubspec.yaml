@@ -23,8 +23,8 @@ dev_dependencies:
 
 workspace:
   - apps/**
-  - features/**
   - packages/**
+  - tools/project_lints
 
 ignore:
   - "**/*example*"

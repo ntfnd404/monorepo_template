@@ -94,7 +94,10 @@ plugins:
   project_lints:
     path: tools/project_lints
     diagnostics:
+      avoid_negated_conditions: true
+      avoid_unnecessary_else: true
       newline_before_return: true
+      prefer_guard_clauses: true
 
 formatter:
   page_width: 120

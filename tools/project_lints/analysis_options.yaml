@@ -6,5 +6,20 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
 
+linter:
+  rules:
+    always_use_package_imports: true
+    unnecessary_async: true
+
+plugins:
+  project_lints:
+    path: .
+    diagnostics:
+      avoid_negated_conditions: true
+      avoid_unnecessary_else: true
+      newline_before_return: true
+      prefer_guard_clauses: true
+
 formatter:
+  page_width: 120
   trailing_commas: preserve

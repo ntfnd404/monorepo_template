@@ -1,10 +1,9 @@
 name: project_lints
 description: Shared static analysis rules, code style, and architectural conventions.
 publish_to: none
-version: 1.0.0
 
 environment:
-  sdk: ^3.14.3
+  sdk: ^3.14.4
 
 resolution: workspace
 

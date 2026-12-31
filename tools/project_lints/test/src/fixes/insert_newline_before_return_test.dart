@@ -5,7 +5,7 @@ import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer_plugin/protocol/protocol_common.dart';
 import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
-import 'package:project_lints/project_lints.dart' show NewlineBeforeReturnRule, InsertNewlineBeforeReturnFix;
+import 'package:project_lints/project_lints.dart' show NewlineBeforeReturn, InsertNewlineBeforeReturn;
 import 'package:test/test.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
 
@@ -19,7 +19,7 @@ void main() {
 final class InsertNewlineBeforeReturnFixTest extends AnalysisRuleTest {
   @override
   void setUp() {
-    rule = NewlineBeforeReturnRule();
+    rule = NewlineBeforeReturn();
     super.setUp();
   }
 
@@ -100,14 +100,45 @@ int f(int x) {
     expect(fixed, expected);
   }
 
+  Future<void> test_inlineMultilineLiteral() async {
+    const source = 'String f() {\n  const text = """one\ntwo"""; return text;\n}\n';
+    expect(await _applyFix(source), source.replaceFirst('; return', ';\n\n  return'));
+  }
+
+  Future<void> test_compactBlock() async {
+    expect(await _applyFix('void f(){ print(1); return; }'), 'void f(){ print(1);\n\n  return; }');
+  }
+
+  Future<void> test_keepsCommentsAndCrLf() async {
+    const source = 'int f() {\r\n  print(1); // log\r\n  // ignore: dead_code\r\n  return 1;\r\n}\r\n';
+    expect(await _applyFix(source), source.replaceFirst('// log', '// log\r\n'));
+  }
+
+  Future<void> test_preservesActiveDirectiveAndFileIgnore() async {
+    const source = '''
+// ignore_for_file: dead_code
+int f() {
+  print(1);
+  // ignore: unnecessary_cast
+  return 42 as int;
+}
+''';
+    expect(await _applyFix(source), source.replaceFirst('print(1);', 'print(1);\n'));
+  }
+
+  Future<void> test_ignoreTextInStringIsNotADirective() async {
+    const source = "int f() {\n  print('// ignore: unnecessary_cast'); return 42;\n}";
+    expect(await _applyFix(source), source.replaceFirst('; return', ';\n\n  return'));
+  }
+
   Future<String> _applyFix(String source) async {
     testFile.writeAsStringSync(source);
     final resolvedResult = await resolveFile(testFile.path);
     final parsedLibrary = resolvedResult.session.getParsedLibrary(testFile.path) as ParsedLibraryResult;
-    final parsedUnit = parsedLibrary.units.first;
+    final parsedUnit = parsedLibrary.units.singleWhere((unit) => unit.path == testFile.path);
 
     final diagnostic = resolvedResult.diagnostics.firstWhere(
-      (d) => d.diagnosticCode == NewlineBeforeReturnRule.code,
+      (d) => d.diagnosticCode == NewlineBeforeReturn.code,
     );
 
     final context = CorrectionProducerContext.createParsed(
@@ -118,23 +149,27 @@ int f(int x) {
       diagnostic: diagnostic,
     );
 
-    final fix = InsertNewlineBeforeReturnFix(context: context);
+    final fix = InsertNewlineBeforeReturn(context: context);
     final builder = ChangeBuilder(session: resolvedResult.session);
     await fix.compute(builder);
 
     final edits = builder.sourceChange.edits.expand((e) => e.edits).toList();
 
-    return SourceEdit.applySequence(source, edits);
+    final fixed = SourceEdit.applySequence(source, edits);
+    final fixedFile = newFile('$testPackageLibPath/fixed.dart', fixed);
+    expect((await resolveFile(fixedFile.path)).diagnostics, isEmpty);
+
+    return fixed;
   }
 
   Future<String> _applyFixAll(String source) async {
     testFile.writeAsStringSync(source);
     final resolvedResult = await resolveFile(testFile.path);
     final parsedLibrary = resolvedResult.session.getParsedLibrary(testFile.path) as ParsedLibraryResult;
-    final parsedUnit = parsedLibrary.units.first;
+    final parsedUnit = parsedLibrary.units.singleWhere((unit) => unit.path == testFile.path);
 
     final diagnostics = resolvedResult.diagnostics.where(
-      (d) => d.diagnosticCode == NewlineBeforeReturnRule.code,
+      (d) => d.diagnosticCode == NewlineBeforeReturn.code,
     );
 
     final builder = ChangeBuilder(session: parsedUnit.session);
@@ -147,12 +182,16 @@ int f(int x) {
         diagnostic: diagnostic,
       );
 
-      final fix = InsertNewlineBeforeReturnFix(context: context);
+      final fix = InsertNewlineBeforeReturn(context: context);
       await fix.compute(builder);
     }
 
     final edits = builder.sourceChange.edits.expand((e) => e.edits).toList();
 
-    return SourceEdit.applySequence(source, edits);
+    final fixed = SourceEdit.applySequence(source, edits);
+    final fixedFile = newFile('$testPackageLibPath/fixed.dart', fixed);
+    expect((await resolveFile(fixedFile.path)).diagnostics, isEmpty);
+
+    return fixed;
   }
 }
