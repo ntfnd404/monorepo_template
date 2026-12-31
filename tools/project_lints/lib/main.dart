@@ -12,6 +12,7 @@ final class ProjectLintsPlugin extends Plugin {
   void register(PluginRegistry registry) {
     registry.registerWarningRule(FeatureContractPurityRule());
     registry.registerWarningRule(NoNavigationInBlocRule());
+    registry.registerWarningRule(NoRawEnvironmentLookupRule());
     registry.registerWarningRule(ApiContractNamingRule());
     registry.registerLintRule(NewlineBeforeReturnRule());
 
