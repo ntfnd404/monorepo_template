@@ -5,7 +5,7 @@ import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer_plugin/protocol/protocol_common.dart';
 import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
-import 'package:project_lints/project_lints.dart';
+import 'package:project_lints/project_lints.dart' show NewlineBeforeReturnRule, InsertNewlineBeforeReturnFix;
 import 'package:test/test.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
 
@@ -103,15 +103,16 @@ int f(int x) {
   Future<String> _applyFix(String source) async {
     testFile.writeAsStringSync(source);
     final resolvedResult = await resolveFile(testFile.path);
-    final libraryResult = await resolvedResult.session.getResolvedLibrary(resolvedResult.path) as ResolvedLibraryResult;
+    final parsedLibrary = resolvedResult.session.getParsedLibrary(testFile.path) as ParsedLibraryResult;
+    final parsedUnit = parsedLibrary.units.first;
 
     final diagnostic = resolvedResult.diagnostics.firstWhere(
       (d) => d.diagnosticCode == NewlineBeforeReturnRule.code,
     );
 
-    final context = CorrectionProducerContext.createResolved(
-      libraryResult: libraryResult,
-      unitResult: resolvedResult,
+    final context = CorrectionProducerContext.createParsed(
+      libraryResult: parsedLibrary,
+      unitResult: parsedUnit,
       selectionOffset: diagnostic.offset,
       selectionLength: diagnostic.length,
       diagnostic: diagnostic,
@@ -129,17 +130,18 @@ int f(int x) {
   Future<String> _applyFixAll(String source) async {
     testFile.writeAsStringSync(source);
     final resolvedResult = await resolveFile(testFile.path);
-    final libraryResult = await resolvedResult.session.getResolvedLibrary(resolvedResult.path) as ResolvedLibraryResult;
+    final parsedLibrary = resolvedResult.session.getParsedLibrary(testFile.path) as ParsedLibraryResult;
+    final parsedUnit = parsedLibrary.units.first;
 
     final diagnostics = resolvedResult.diagnostics.where(
       (d) => d.diagnosticCode == NewlineBeforeReturnRule.code,
     );
 
-    final builder = ChangeBuilder(session: resolvedResult.session);
+    final builder = ChangeBuilder(session: parsedUnit.session);
     for (final diagnostic in diagnostics) {
-      final context = CorrectionProducerContext.createResolved(
-        libraryResult: libraryResult,
-        unitResult: resolvedResult,
+      final context = CorrectionProducerContext.createParsed(
+        libraryResult: parsedLibrary,
+        unitResult: parsedUnit,
         selectionOffset: diagnostic.offset,
         selectionLength: diagnostic.length,
         diagnostic: diagnostic,

@@ -4,7 +4,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
 import 'package:analyzer_plugin/utilities/fixes/fixes.dart';
 
-final class InsertNewlineBeforeReturnFix extends ResolvedCorrectionProducer {
+final class InsertNewlineBeforeReturnFix extends ParsedCorrectionProducer {
   static const fixKindValue = FixKind(
     'project_lints.fix.insertNewlineBeforeReturn',
     DartFixKindPriority.standard,

@@ -19,6 +19,9 @@ class NewlineBeforeReturnRule extends AnalysisRule {
       );
 
   @override
+  bool get canUseParsedResult => true;
+
+  @override
   LintCode get diagnosticCode => code;
 
   @override
@@ -42,7 +45,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     final statements = node.statements;
     if (statements.length < 2) return;
 
-    final lineInfo = context.definingUnit.unit.lineInfo;
+    final lineInfo = (context.currentUnit ?? context.definingUnit).unit.lineInfo;
 
     for (var i = 1; i < statements.length; i++) {
       final current = statements[i];
