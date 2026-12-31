@@ -21,7 +21,10 @@ void main() {
         transitionDuration: Duration(milliseconds: 300),
         reverseTransitionDuration: Duration(milliseconds: 150),
       );
-      expect(customFade.transitionDuration, const Duration(milliseconds: 300));
+      expect(
+        customFade.transitionDuration,
+        const Duration(milliseconds: 300),
+      );
       expect(
         customFade.reverseTransitionDuration,
         const Duration(milliseconds: 150),
