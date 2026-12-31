@@ -29,43 +29,36 @@ dependencies:
 
 ### 1. Define feature routes
 
-Implement `FeatureRoutesBuilder` inside a feature module to declare its routes, guards, and shared DI scope:
+Expose a top-level `build...Routes` function inside a feature module to declare its routes, guards, and shared DI scope:
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:navigation/navigation.dart';
 
-final class ItemsRoutesBuilder implements FeatureRoutesBuilder {
-  const ItemsRoutesBuilder(this._repository);
-
-  final ItemsRepository _repository;
-
-  @override
-  List<FeatureRoute> buildRoutes() => [
-        FeatureRoute(
-          name: 'items_list',
-          path: '/items',
-          scopeBuilder: (child) => ItemsScope(
-            repository: _repository,
-            child: child,
-          ),
-          builder: (params, payload) => const ItemsListScreen(),
-          children: [
-            FeatureRoute(
-              name: 'item_detail',
-              path: ':itemId',
-              transition: const FadeRouteTransition(),
-              redirect: (params, _) =>
-                  params['itemId'] == '0' ? '/items' : null,
-              onExit: () async => true,
-              builder: (params, payload) => ItemDetailScreen(
-                itemId: params['itemId']!,
-              ),
-            ),
-          ],
+List<RouteNode> buildItemsRoutes(ItemsRepository repository) => [
+      FeatureRoute(
+        name: 'items_list',
+        path: '/items',
+        scopeBuilder: (child) => ItemsScope(
+          repository: repository,
+          child: child,
         ),
-      ];
-}
+        builder: (params, payload) => const ItemsListScreen(),
+        children: [
+          FeatureRoute(
+            name: 'item_detail',
+            path: ':itemId',
+            transition: const FadeRouteTransition(),
+            redirect: (params, _) =>
+                params['itemId'] == '0' ? '/items' : null,
+            onExit: () async => true,
+            builder: (params, payload) => ItemDetailScreen(
+              itemId: params['itemId']!,
+            ),
+          ),
+        ],
+      ),
+    ];
 ```
 
 ### 2. Configure the application root
@@ -114,7 +107,7 @@ void onLogout(RouterDriver driver) {
 
 The package API is organized into four main modules:
 
-1. **Navigation Contracts**: `RouterDriver`, `FeatureRoutesBuilder`, `AppRouter`
+1. **Navigation Contracts**: `RouterDriver`, `AppRouter`
 2. **Route Models**: `RouteNode`, `FeatureRoute`, `ShellTabRoute`, `ShellBranch`
 3. **Page Transitions**: `RouteTransition`, `PlatformRouteTransition`, `FadeRouteTransition`, `CustomRouteTransition`
 4. **Widget Scopes & URL Strategy**: `RouterDriverScope`, `RouterDriverContextExtension`, `configureUrlStrategy`
