@@ -6,9 +6,6 @@ import 'environment_validation_issue.dart';
 ///
 /// {@category validation}
 final class EnvironmentValidationException implements Exception {
-  /// The problems in reporting order, exposed as an unmodifiable list.
-  final List<EnvironmentValidationIssue> issues;
-
   /// Captures [issues] and throws [ArgumentError] if the collection is empty.
   EnvironmentValidationException(
     Iterable<EnvironmentValidationIssue> issues,
@@ -17,6 +14,9 @@ final class EnvironmentValidationException implements Exception {
       throw ArgumentError.value(issues, 'issues', 'Must not be empty.');
     }
   }
+
+  /// The problems in reporting order, exposed as an unmodifiable list.
+  final List<EnvironmentValidationIssue> issues;
 
   @override
   String toString() => 'EnvironmentValidationException(${issues.length} issue(s))';

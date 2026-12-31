@@ -9,10 +9,10 @@ import 'environment_validation_issue.dart';
 ///
 /// {@category loading}
 final class EnvironmentValues {
-  final Map<String, String> _values;
-
   /// Takes a read-only snapshot of [values], independent of later map changes.
   EnvironmentValues(Map<String, String> values) : _values = Map.unmodifiable(values);
+
+  final Map<String, String> _values;
 
   /// Returns the trimmed, nonempty string for [key].
   String requireString(String key) {
