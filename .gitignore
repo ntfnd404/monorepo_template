@@ -3,7 +3,6 @@
 *.log
 *.pyc
 *.swp
-.DS_Store
 .atom/
 .build/
 .buildlog/
@@ -11,6 +10,14 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.directory
+
+# Editor backup files
+*~
 
 # IntelliJ related
 *.iml
