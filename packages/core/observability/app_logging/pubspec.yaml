@@ -1,0 +1,14 @@
+name: app_logging
+description: Appender-based logging for Dart.
+publish_to: none
+environment:
+  sdk: ^3.14.4
+resolution: workspace
+dependencies:
+  # Packages
+  logging_api:
+    path: ../logging_api
+
+dev_dependencies:
+  # Pub.dev
+  test: any

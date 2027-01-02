@@ -1,5 +1,5 @@
-import 'package:app_logging/app_logging.dart';
 import 'package:environment/environment.dart';
+import 'package:logging_api/logging_api.dart';
 
 import 'app_environment_keys.dart';
 import 'models/app_environment.dart';

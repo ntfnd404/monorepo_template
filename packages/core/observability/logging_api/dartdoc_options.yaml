@@ -1,0 +1,5 @@
+dartdoc:
+  categories:
+    Logging:
+      markdown: doc/contracts.md
+  categoryOrder: [Logging]

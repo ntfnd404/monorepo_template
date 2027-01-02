@@ -1,4 +1,4 @@
-import 'package:app_logging/app_logging.dart';
+import 'package:logging_api/logging_api.dart';
 
 import 'launch_profile.dart';
 

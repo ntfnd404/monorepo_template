@@ -13,8 +13,18 @@ Splitting into a group (`features/<name>/<name>_api` + `features/<name>/<name>`)
 1. **A second feature needs to consume it (Lazy Split):** Another feature needs to query its data (`<Feature>Gateway`) or navigate to its screens (`<Feature>ExternalNavigator`). Separating them into two `pubspec.yaml` files ensures CI skips rebuilding and testing dependent features when internal UI or BLoC changes occur.
 2. **Technical Packages & Platform Plugins (`packages/core/*`):** Modules wrapping heavy third-party SDKs or native platform code (`storage`, `network`, `qr_scanner`, `connectivity`) are split upfront into `<tech>_api` + `<tech>` so features never pull native plugins into their dependency graph.
 
-## 3. Requirements for `*_api` Packages
+## 3. Requirements for Feature `*_api` Packages
 1. **No Logic, UI, or Tests:** Contains only `abstract interface class` definitions (`*Gateway`, `*ExternalNavigator`), immutable public models (`*Summary`), and constants. Omit `test/` and `dev_dependencies`.
 2. **Minimal Dependencies:** Depends only on `foundation` (and optionally `navigation`).
 3. **No Feature Dependencies:** A `*_api` package must never import any other feature package (including other `*_api` packages).
 4. **Single Implementation (DRY):** The feature's main facade and navigator implement the `*_api` contracts directly (`ChatFacade implements ChatGateway`, `ChatNavigator implements ChatExternalNavigator`).
+
+## 4. Infrastructure contracts
+
+Keep infrastructure APIs independent of features, concrete drivers, UI and
+delivery SDKs. Prefer declarations alone. An API may enforce invariants on
+its own values or forward convenience calls to a single abstract operation.
+For example, `logging_api` snapshots scalar context and forwards
+`LoggerBase.info` to `log`. It uses `meta` for analyzer annotations and
+`test` as a development dependency to verify these contracts. Keep filtering,
+dispatch, resource management and platform selection in implementations.

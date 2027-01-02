@@ -9,10 +9,10 @@ import 'package:admin_app/src/environment/app_environment_validator.dart';
 import 'package:admin_app/src/environment/load_app_environment.dart';
 import 'package:admin_app/src/environment/models/app_environment.dart';
 import 'package:admin_app/src/environment/models/launch_profile.dart';
-import 'package:app_logging/app_logging.dart';
 import 'package:environment/environment.dart';
 import 'package:flutter/services.dart' show appFlavor;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging_api/logging_api.dart';
 
 const _valid = {
   AppEnvironmentKeys.appProfile: 'dev',

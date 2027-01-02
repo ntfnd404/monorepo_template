@@ -1,0 +1,16 @@
+name: logging_api
+description: Operational logging contracts and records for Dart applications.
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dependencies:
+  # Pub.dev
+  meta: any
+
+dev_dependencies:
+  # Pub.dev
+  test: any

@@ -9,15 +9,25 @@ environment:
 resolution: workspace
 
 dependencies:
+  # SDK
   flutter:
     sdk: flutter
 
+  # Pub.dev
   material_ui: any
 
+  # Packages
+  environment:
+    path: ../../packages/core/environment
+  logging_api:
+    path: ../../packages/core/observability/logging_api
+
 dev_dependencies:
+  # SDK
   flutter_test:
     sdk: flutter
 
+  # Pub.dev
   flutter_lints: any
 
 flutter:
