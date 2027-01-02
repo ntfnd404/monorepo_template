@@ -1,0 +1,17 @@
+name: error_reporting
+description: Privacy-safe failure formatting and built-in reporter implementations.
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dependencies:
+  # Packages
+  error_reporting_api:
+    path: ../error_reporting_api
+
+dev_dependencies:
+  lints: any
+  test: any
