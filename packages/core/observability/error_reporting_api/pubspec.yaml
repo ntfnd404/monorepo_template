@@ -1,0 +1,8 @@
+name: error_reporting_api
+description: Pure Dart contracts for failure reporting and classification.
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
